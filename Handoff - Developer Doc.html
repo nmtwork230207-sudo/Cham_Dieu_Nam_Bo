@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chạm Điệu Nam Bộ — Tài liệu bàn giao kỹ thuật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/doc.css">
+</head>
+<body>
+
+<header class="doc-hero">
+  <a class="back-link" href="Chạm Điệu Nam Bộ.html">← Về trang thiết kế</a>
+  <span class="eyebrow">Tài liệu bàn giao kỹ thuật · v2.0 · full site</span>
+  <h1>Chạm Điệu <b>Nam Bộ</b><br>Developer Handoff</h1>
+  <p class="sub">Trọn bộ chỉ dẫn để dựng website đầy đủ 13 mục thành sản phẩm Nuxt 3 + Sanity, deploy lên Vercel — sitemap, cấu trúc section/trang con, component list, mock data, Three.js, GSAP, 11 schema CMS và ghi chú để Codex tiếp tục.</p>
+  <div class="meta-row">
+    <span class="pill">Nuxt 3 · Vue 3</span>
+    <span class="pill">Sanity CMS</span>
+    <span class="pill">Three.js r128</span>
+    <span class="pill">GSAP + ScrollTrigger</span>
+    <span class="pill">Vercel</span>
+    <span class="pill">Tiếng Việt · NFC</span>
+  </div>
+</header>
+
+<main class="doc">
+
+  <nav class="toc">
+    <h4>Mục lục</h4>
+    <ol>
+      <li><a href="#tongquan"><span>01</span> Tổng quan &amp; phạm vi</a></li>
+      <li><a href="#sitemap"><span>02</span> Sitemap đầy đủ</a></li>
+      <li><a href="#sections"><span>03</span> Cấu trúc section</a></li>
+      <li><a href="#pages"><span>04</span> Cấu trúc trang con</a></li>
+      <li><a href="#components"><span>05</span> Component list</a></li>
+      <li><a href="#kientruc"><span>06</span> Cấu trúc thư mục Nuxt</a></li>
+      <li><a href="#tokens"><span>07</span> Design tokens</a></li>
+      <li><a href="#type"><span>08</span> Typography &amp; tiếng Việt</a></li>
+      <li><a href="#data"><span>09</span> Mock data đầy đủ</a></li>
+      <li><a href="#sanity"><span>10</span> Schema Sanity (11)</a></li>
+      <li><a href="#three"><span>11</span> Hero 3D placeholder</a></li>
+      <li><a href="#gsap"><span>12</span> GSAP ScrollTrigger</a></li>
+      <li><a href="#assets"><span>13</span> Checklist tài nguyên</a></li>
+      <li><a href="#deploy"><span>14</span> Deploy lên Vercel</a></li>
+      <li><a href="#codex"><span>15</span> Ghi chú cho Codex</a></li>
+    </ol>
+  </nav>
+
+  <!-- 01 -->
+  <section id="tongquan">
+    <h2><span class="n">01</span> Tổng quan &amp; phạm vi</h2>
+    <p><strong>Chạm Điệu Nam Bộ</strong> là bảo tàng số về âm nhạc dân gian Nam Bộ, hướng tới học sinh, sinh viên, người trẻ. Bản thiết kế HTML hiện tại đã dựng <strong>đầy đủ 13 mục nội dung</strong> trên landing page + 4 trang con mẫu, sẵn sàng port sang Nuxt 3.</p>
+    <h3>13 mục đã có trong thiết kế</h3>
+    <ul>
+      <li><strong>Trang chủ</strong> — Hero 3D đàn kìm + CTA + giới thiệu ngắn.</li>
+      <li><strong>6 Điệu</strong> — đờn ca tài tử, vọng cổ, lý, hò, cải lương, nói thơ.</li>
+      <li><strong>Bản đồ Chín Rồng</strong> — relief giấy khắc, 8 vùng, panel chi tiết.</li>
+      <li><strong>Thư viện bài hát</strong> — chia "Dòng chảy quá khứ / Hơi thở hiện đại".</li>
+      <li><strong>Chạm theo điệu</strong> — tab Học hát + Học nhạc cụ, tiến trình học.</li>
+      <li><strong>Nghệ nhân</strong> — chân dung, 2 cấp thông tin (ngắn / cả cuộc đời).</li>
+      <li><strong>AI gieo vần</strong> — mock generator câu lý theo chủ đề + sắc thái.</li>
+      <li><strong>Câu chuyện</strong> — blog phong cách "lá thư gửi miền ký ức" + bình luận.</li>
+      <li><strong>Podcast</strong> — danh sách tập, player + waveform.</li>
+      <li><strong>Sự kiện</strong> — workshop, biểu diễn, triển lãm.</li>
+      <li><strong>Giới thiệu</strong> — lý do, đội ngũ, sứ mệnh.</li>
+      <li><strong>Đóng góp tư liệu</strong> — board kiểu Classroom cao cấp, 6 loại tư liệu.</li>
+      <li><strong>Liên hệ</strong> — kênh mạng xã hội + form.</li>
+    </ul>
+    <div class="card-box">
+      <h4>Triết lý thiết kế</h4>
+      <p>Mọi mục dùng chung ngôn ngữ <strong>"giấy khắc nhiều lớp"</strong> (paper-relief) lấy từ logo: giấy gạo kem, vàng mật ong, nâu gỗ. Chỉ 2 màu nền chủ đạo, bóng kép tạo chiều sâu. Không gradient loè loẹt, không emoji.</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="sitemap">
+    <h2><span class="n">02</span> Sitemap đầy đủ</h2>
+    <p>Trong bản HTML mọi mục là section cùng một trang (anchor <code class="inline">#id</code>). Khi lên Nuxt, tách thành các route sau:</p>
+<pre><span class="c"># ROUTES</span>
+/                       <span class="c">→ Trang chủ (Hero, giới thiệu ngắn, CTA)</span>
+/6-dieu                 <span class="c">→ 6 Điệu</span>
+/ban-do-nam-bo          <span class="c">→ Bản đồ Chín Rồng (interactive)</span>
+/thu-vien               <span class="c">→ Thư viện bài hát</span>
+/thu-vien/[slug]        <span class="c">→ Chi tiết bài hát / video</span>
+/cham-theo-dieu         <span class="c">→ Học hát + Học nhạc cụ</span>
+/nghe-nhan              <span class="c">→ Danh sách nghệ nhân</span>
+/nghe-nhan/[slug]       <span class="c">→ Chi tiết nghệ nhân (cả cuộc đời)</span>
+/ai-gieo-van            <span class="c">→ AI tạo câu lý</span>
+/cau-chuyen             <span class="c">→ Blog "những lá thư"</span>
+/cau-chuyen/[slug]      <span class="c">→ Chi tiết bài viết + bình luận</span>
+/podcast                <span class="c">→ Danh sách tập podcast</span>
+/su-kien                <span class="c">→ Sự kiện</span>
+/gioi-thieu             <span class="c">→ Giới thiệu dự án</span>
+/dong-gop-tu-lieu       <span class="c">→ Form đóng góp</span>
+/lien-he                <span class="c">→ Liên hệ + form</span></pre>
+    <div class="card-box">
+      <h4>Trang con đã dựng mẫu (xem thư mục <code class="inline">pages/</code>)</h4>
+      <p><code class="inline">pages/song.html</code> · <code class="inline">pages/artist.html</code> · <code class="inline">pages/story.html</code> · <code class="inline">pages/library.html</code> — đọc <code class="inline">?id=</code> và render từ mock data. Đây là nguyên mẫu cho các route <code class="inline">[slug]</code>.</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="sections">
+    <h2><span class="n">03</span> Cấu trúc section (landing)</h2>
+    <table class="tbl">
+      <thead><tr><th>#</th><th>Section · id</th><th>Bố cục</th><th>Data</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Hero · <code class="inline">#hero</code></td><td>Canvas 3D full-bleed + nội dung trái + scroll cue</td><td>—</td></tr>
+        <tr><td>2</td><td>Giới thiệu ngắn · <code class="inline">#gioi-thieu-ngan</code></td><td>Câu serif căn giữa</td><td>tĩnh</td></tr>
+        <tr><td>3</td><td>6 Điệu · <code class="inline">#sau-dieu</code></td><td>Lưới 3 cột thẻ điệu</td><td><code class="inline">DIEU</code></td></tr>
+        <tr><td>4</td><td>Bản đồ · <code class="inline">#ban-do</code></td><td>SVG relief 1.5fr + panel 1fr</td><td><code class="inline">REGIONS</code></td></tr>
+        <tr><td>5</td><td>Thư viện · <code class="inline">#thu-vien</code></td><td>2 cột: quá khứ / hiện đại</td><td><code class="inline">SONGS</code></td></tr>
+        <tr><td>6</td><td>Chạm theo điệu · <code class="inline">#cham-theo-dieu</code></td><td>Tabs + lưới 3 cột lesson</td><td><code class="inline">LESSONS</code></td></tr>
+        <tr><td>7</td><td>Nghệ nhân · <code class="inline">#nghe-nhan</code></td><td>Lưới 4 cột chân dung</td><td><code class="inline">ARTISTS</code></td></tr>
+        <tr><td>8</td><td>AI gieo vần · <code class="inline">#ai-gieo-van</code></td><td>Panel nhập + khung kết quả</td><td><code class="inline">AI_MOODS, AI_RESULTS</code></td></tr>
+        <tr><td>9</td><td>Câu chuyện · <code class="inline">#cau-chuyen</code></td><td>Lưới 3 cột thẻ thư</td><td><code class="inline">POSTS</code></td></tr>
+        <tr><td>10</td><td>Podcast · <code class="inline">#podcast</code></td><td>Nền nâu, list hàng ngang</td><td><code class="inline">PODCASTS</code></td></tr>
+        <tr><td>11</td><td>Sự kiện · <code class="inline">#su-kien</code></td><td>List thẻ ngày + nội dung</td><td><code class="inline">EVENTS</code></td></tr>
+        <tr><td>12</td><td>Giới thiệu · <code class="inline">#gioi-thieu</code></td><td>2 cột text/ảnh + lưới team</td><td><code class="inline">TEAM</code></td></tr>
+        <tr><td>13</td><td>Đóng góp · <code class="inline">#dong-gop-tu-lieu</code></td><td>Board: banner + 6 tile + dropzone</td><td><code class="inline">CONTRIB_TYPES</code></td></tr>
+        <tr><td>14</td><td>Liên hệ · <code class="inline">#lien-he</code></td><td>Kênh trái + form phải</td><td>tĩnh</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 04 -->
+  <section id="pages">
+    <h2><span class="n">04</span> Cấu trúc trang con</h2>
+    <div class="grid2">
+      <div class="card-box">
+        <h4>/thu-vien/[slug] — bài hát</h4>
+        <p>Hero 2 cột (ảnh + tên/thể loại/nghệ sĩ + player waveform), thân "Về bài hát" + pull-quote + "Lời &amp; ký âm", strip "bài hát liên quan".</p>
+      </div>
+      <div class="card-box">
+        <h4>/nghe-nhan/[slug] — nghệ nhân</h4>
+        <p><strong>2 cấp thông tin</strong>: "Thông tin ngắn gọn" + "Cả cuộc đời nghệ nhân". Hero chân dung + 3 fact + trích dẫn, strip nghệ nhân khác.</p>
+      </div>
+      <div class="card-box">
+        <h4>/cau-chuyen/[slug] — lá thư</h4>
+        <p>Tiêu đề + ảnh bìa wide + "giấy thư" (letter-paper) có đường kẻ dọc, khối bình luận + form hồi đáp (thêm comment runtime).</p>
+      </div>
+      <div class="card-box">
+        <h4>/thu-vien (index) — full grid</h4>
+        <p>Bộ lọc chip (Tất cả / quá khứ / hiện đại) + lưới song-card. Nguyên mẫu cho mọi trang index có filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="components">
+    <h2><span class="n">05</span> Component list</h2>
+    <table class="tbl">
+      <thead><tr><th>Component</th><th>Dùng ở</th><th>Props</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">TheNav</code></td><td>Toàn site</td><td>—</td></tr>
+        <tr><td><code class="inline">HeroStage</code> + <code class="inline">useDanKim.ts</code></td><td>Trang chủ</td><td>—</td></tr>
+        <tr><td><code class="inline">DieuCard</code></td><td>6 Điệu</td><td><code class="inline">dieu</code></td></tr>
+        <tr><td><code class="inline">BanDoChinRong</code> / <code class="inline">RegionInfo</code></td><td>Bản đồ</td><td><code class="inline">regions</code> / <code class="inline">region</code></td></tr>
+        <tr><td><code class="inline">SongCard</code></td><td>Thư viện, chi tiết</td><td><code class="inline">song</code></td></tr>
+        <tr><td><code class="inline">LessonCard</code> + <code class="inline">Tabs</code></td><td>Chạm theo điệu</td><td><code class="inline">lesson, isInstrument</code></td></tr>
+        <tr><td><code class="inline">ArtistCard</code></td><td>Nghệ nhân</td><td><code class="inline">artist</code></td></tr>
+        <tr><td><code class="inline">AiVerseStudio</code></td><td>AI gieo vần</td><td><code class="inline">moods, results</code></td></tr>
+        <tr><td><code class="inline">LetterCard</code></td><td>Câu chuyện</td><td><code class="inline">post</code></td></tr>
+        <tr><td><code class="inline">PodcastRow</code></td><td>Podcast</td><td><code class="inline">episode</code></td></tr>
+        <tr><td><code class="inline">EventCard</code></td><td>Sự kiện</td><td><code class="inline">event</code></td></tr>
+        <tr><td><code class="inline">TeamCard</code></td><td>Giới thiệu</td><td><code class="inline">member</code></td></tr>
+        <tr><td><code class="inline">ContributeBoard</code></td><td>Đóng góp</td><td><code class="inline">types</code></td></tr>
+        <tr><td><code class="inline">ContactForm</code> / <code class="inline">ChannelLink</code></td><td>Liên hệ</td><td>—</td></tr>
+        <tr><td><code class="inline">AudioPill</code> / <code class="inline">PlayerBar</code> / <code class="inline">Waveform</code></td><td>tái dùng</td><td><code class="inline">src, label</code></td></tr>
+        <tr><td><code class="inline">PhMedia</code></td><td>tái dùng (placeholder)</td><td><code class="inline">label, shape</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 06 -->
+  <section id="kientruc">
+    <h2><span class="n">06</span> Cấu trúc thư mục Nuxt</h2>
+<pre><span class="c"># Đề xuất</span>
+cham-dieu-nam-bo/
+├─ nuxt.config.ts          <span class="c"># @nuxtjs/sanity, @vueuse/motion, fonts</span>
+├─ app.vue
+├─ pages/
+│  ├─ index.vue
+│  ├─ 6-dieu.vue
+│  ├─ ban-do-nam-bo.vue
+│  ├─ thu-vien/index.vue · [slug].vue
+│  ├─ cham-theo-dieu.vue
+│  ├─ nghe-nhan/index.vue · [slug].vue
+│  ├─ ai-gieo-van.vue
+│  ├─ cau-chuyen/index.vue · [slug].vue
+│  ├─ podcast.vue · su-kien.vue
+│  ├─ gioi-thieu.vue · dong-gop-tu-lieu.vue · lien-he.vue
+├─ components/  <span class="c"># xem mục 05</span>
+│  ├─ hero/HeroStage.vue · useDanKim.ts
+│  ├─ dieu/ · map/ · library/ · learn/ · artist/
+│  ├─ ai/ · blog/ · podcast/ · event/ · about/ · contribute/ · contact/
+│  └─ ui/ (AudioPill, PlayerBar, Waveform, PhMedia, Tabs)
+├─ composables/
+│  ├─ useScrollReveal.ts · useNfc.ts · useAiVerse.ts
+├─ server/api/
+│  ├─ contact.post.ts · contribute.post.ts · ai-verse.post.ts
+├─ assets/css/  <span class="c"># = css/ hiện tại (styles, sections, detail)</span>
+├─ public/models/dan-kim.glb   <span class="c"># mục 11</span>
+└─ sanity/schemas/  <span class="c"># mục 10</span></pre>
+    <div class="card-box">
+      <h4>Map file HTML → Nuxt</h4>
+      <p><code class="inline">css/styles.css</code> → <code class="inline">assets/css/tokens.css</code> · <code class="inline">css/sections.css</code>, <code class="inline">css/detail.css</code> giữ nguyên · <code class="inline">js/app.js</code>+<code class="inline">js/sections.js</code> → tách thành composable &amp; logic component · <code class="inline">js/scene.js</code> → <code class="inline">useDanKim.ts</code> · <code class="inline">js/data*.js</code> → query Sanity.</p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="tokens">
+    <h2><span class="n">07</span> Design tokens</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#f3e9d6"></div><div class="info"><b>Giấy gạo</b><code>--paper</code></div></div>
+      <div class="sw"><div class="chip" style="background:#f8f1e3"></div><div class="info"><b>Giấy nổi</b><code>--paper-hi</code></div></div>
+      <div class="sw"><div class="chip" style="background:#e9dcc2"></div><div class="info"><b>Giấy lõm</b><code>--paper-lo</code></div></div>
+      <div class="sw"><div class="chip" style="background:#c39444"></div><div class="info"><b>Vàng mật</b><code>--gold</code></div></div>
+      <div class="sw"><div class="chip" style="background:#e7c87f"></div><div class="info"><b>Vàng sáng</b><code>--gold-glow</code></div></div>
+      <div class="sw"><div class="chip" style="background:#5a3f22"></div><div class="info"><b>Nâu gỗ</b><code>--wood</code></div></div>
+      <div class="sw"><div class="chip" style="background:#2c2113"></div><div class="info"><b>Mực nâu</b><code>--ink</code></div></div>
+    </div>
+    <p>Bóng "giấy khắc" = bóng kép sáng góc trên-trái, tối góc dưới-phải (<code class="inline">--lift-1/2/3</code>) và bóng khắc lõm (<code class="inline">--cut-1</code>). Section luân phiên nền <code class="inline">.alt</code> / <code class="inline">.alt2</code>; Podcast dùng nền nâu gỗ làm điểm nghỉ thị giác.</p>
+  </section>
+
+  <!-- 08 -->
+  <section id="type">
+    <h2><span class="n">08</span> Typography &amp; tiếng Việt</h2>
+    <div class="type-row"><span class="label">--sans</span><div><b style="font-weight:500">Be Vietnam Pro</b> 200–600 — tiêu đề &amp; body.</div></div>
+    <div class="type-row"><span class="label">--serif</span><div style="font-style:italic">Be Vietnam Pro Italic — câu thơ, trích dẫn, lá thư.</div></div>
+    <div class="card-box" style="border-left:3px solid var(--gold); margin-top:22px">
+      <h4>⚠ Bài học tiếng Việt (BẮT BUỘC giữ)</h4>
+      <p>Font serif phổ biến (Lora, Noto Serif italic) <strong>vỡ dấu chồng</strong> (ế, ề, ễ). Giải pháp: dùng Be Vietnam Pro cho cả vai trò serif + chạy <strong>chuẩn hoá NFC</strong> mọi text node (kể cả nội dung render động qua <code class="inline">MutationObserver</code>). Xem <code class="inline">useNfc.ts</code>.</p>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="data">
+    <h2><span class="n">09</span> Mock data đầy đủ</h2>
+    <p>Tất cả ở <code class="inline">js/data.js</code> (DIEU, REGIONS) và <code class="inline">js/data-ext.js</code> (phần còn lại). Tổng quan các entity:</p>
+    <table class="tbl">
+      <thead><tr><th>Biến</th><th>Kiểu</th><th>Số mẫu</th></tr></thead>
+      <tbody>
+        <tr><td><code class="inline">DIEU</code></td><td>Điệu nhạc</td><td>6</td></tr>
+        <tr><td><code class="inline">REGIONS</code></td><td>Vùng đất (x,y, story, quote)</td><td>8</td></tr>
+        <tr><td><code class="inline">SONGS</code></td><td>{ quaKhu[], hienDai[] }</td><td>4 + 4</td></tr>
+        <tr><td><code class="inline">LESSONS</code></td><td>{ hat[], nhacCu[] } (tiến trình %)</td><td>3 + 3</td></tr>
+        <tr><td><code class="inline">ARTISTS</code></td><td>Nghệ nhân (tiểu sử dài)</td><td>4</td></tr>
+        <tr><td><code class="inline">AI_MOODS / AI_RESULTS</code></td><td>Sắc thái → câu lý mẫu</td><td>6 mood</td></tr>
+        <tr><td><code class="inline">POSTS</code></td><td>Bài blog "lá thư"</td><td>3</td></tr>
+        <tr><td><code class="inline">PODCASTS</code></td><td>Tập podcast</td><td>4</td></tr>
+        <tr><td><code class="inline">EVENTS</code></td><td>Sự kiện (ngày, địa điểm)</td><td>3</td></tr>
+        <tr><td><code class="inline">CONTRIB_TYPES</code></td><td>Loại tư liệu đóng góp</td><td>6</td></tr>
+        <tr><td><code class="inline">TEAM</code></td><td>Thành viên</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <div class="card-box" style="border-left:3px solid var(--gold)">
+      <h4>Lưu ý nội dung văn hoá</h4>
+      <p>Mọi mô tả, trích dẫn, tiểu sử hiện là <strong>bản nháp gợi cảm xúc</strong>. Cần nghệ nhân / chuyên gia thẩm định độ chính xác lịch sử trước khi xuất bản.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="sanity">
+    <h2><span class="n">10</span> Schema Sanity — 11 document type</h2>
+    <p>Mỗi entity mock tương ứng một schema. Tên field tiếng Việt không dấu để khớp GROQ. Reference dùng cho liên kết (vd song → musicForm, region → musicForm).</p>
+<pre><span class="c">// 1. musicForm (Điệu)</span>
+{ name:<span class="s">'musicForm'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>,options:{source:<span class="s">'ten'</span>}},
+  {name:<span class="s">'so'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'nhacCu'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'icon'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'audio'</span>,type:<span class="s">'file'</span>}, {name:<span class="s">'body'</span>,type:<span class="s">'array'</span>,of:[{type:<span class="s">'block'</span>}]} ]}
+
+<span class="c">// 2. region (Vùng đất)</span>
+{ name:<span class="s">'region'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'toaDo'</span>,type:<span class="s">'object'</span>,fields:[{name:<span class="s">'x'</span>,type:<span class="s">'number'</span>},{name:<span class="s">'y'</span>,type:<span class="s">'number'</span>}]},
+  {name:<span class="s">'dieu'</span>,type:<span class="s">'reference'</span>,to:[{type:<span class="s">'musicForm'</span>}]},
+  {name:<span class="s">'nhacCu'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'quote'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'story'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'media'</span>,type:<span class="s">'image'</span>}, {name:<span class="s">'audio'</span>,type:<span class="s">'file'</span>} ]}
+
+<span class="c">// 3. song (Bài hát)</span>
+{ name:<span class="s">'song'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'era'</span>,type:<span class="s">'string'</span>,options:{list:[<span class="s">'quaKhu'</span>,<span class="s">'hienDai'</span>]}},
+  {name:<span class="s">'theLoai'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'artist'</span>,type:<span class="s">'reference'</span>,to:[{type:<span class="s">'artist'</span>}]},
+  {name:<span class="s">'nam'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'thumbnail'</span>,type:<span class="s">'image'</span>}, {name:<span class="s">'audio'</span>,type:<span class="s">'file'</span>}, {name:<span class="s">'videoUrl'</span>,type:<span class="s">'url'</span>} ]}
+
+<span class="c">// 4. artist (Nghệ nhân)</span>
+{ name:<span class="s">'artist'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'vaiTro'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'vung'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'trichDan'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'tieuSu'</span>,type:<span class="s">'array'</span>,of:[{type:<span class="s">'block'</span>}]},
+  {name:<span class="s">'portrait'</span>,type:<span class="s">'image'</span>,options:{hotspot:<span class="k">true</span>}} ]}
+
+<span class="c">// 5. lesson (Bài học)</span>
+{ name:<span class="s">'lesson'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'loai'</span>,type:<span class="s">'string'</span>,options:{list:[<span class="s">'hat'</span>,<span class="s">'nhacCu'</span>]}},
+  {name:<span class="s">'capDo'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'thoiLuong'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'hinh'</span>,type:<span class="s">'image'</span>}, {name:<span class="s">'practiceAudio'</span>,type:<span class="s">'file'</span>} ]}
+
+<span class="c">// 6. blogPost (Câu chuyện)</span>
+{ name:<span class="s">'blogPost'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'tacGia'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'ngay'</span>,type:<span class="s">'date'</span>},
+  {name:<span class="s">'coverImage'</span>,type:<span class="s">'image'</span>}, {name:<span class="s">'trichDoan'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'body'</span>,type:<span class="s">'array'</span>,of:[{type:<span class="s">'block'</span>}]} ]}
+
+<span class="c">// 7. podcastEpisode</span>
+{ name:<span class="s">'podcastEpisode'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'so'</span>,type:<span class="s">'number'</span>}, {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'khach'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'thoiLuong'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'audio'</span>,type:<span class="s">'file'</span>} ]}
+
+<span class="c">// 8. event (Sự kiện)</span>
+{ name:<span class="s">'event'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'slug'</span>,type:<span class="s">'slug'</span>},
+  {name:<span class="s">'loai'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'ngay'</span>,type:<span class="s">'datetime'</span>},
+  {name:<span class="s">'diaDiem'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'dangKyUrl'</span>,type:<span class="s">'url'</span>} ]}
+
+<span class="c">// 9. contribution (Đóng góp — nhận từ người dùng)</span>
+{ name:<span class="s">'contribution'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'loai'</span>,type:<span class="s">'string'</span>,options:{list:[<span class="s">'hinh-anh'</span>,<span class="s">'audio'</span>,<span class="s">'video'</span>,<span class="s">'cau-chuyen'</span>,<span class="s">'nghe-nhan'</span>,<span class="s">'tai-lieu'</span>]}},
+  {name:<span class="s">'noiDung'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'tepDinhKem'</span>,type:<span class="s">'file'</span>},
+  {name:<span class="s">'nguoiGui'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'lienHe'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'trangThai'</span>,type:<span class="s">'string'</span>,options:{list:[<span class="s">'cho-duyet'</span>,<span class="s">'da-duyet'</span>,<span class="s">'tu-choi'</span>]},initialValue:<span class="s">'cho-duyet'</span>} ]}
+
+<span class="c">// 10. teamMember (Giới thiệu)</span>
+{ name:<span class="s">'teamMember'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'ten'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'vaiTro'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'moTa'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'avatar'</span>,type:<span class="s">'image'</span>} ]}
+
+<span class="c">// 11. siteSettings (singleton)</span>
+{ name:<span class="s">'siteSettings'</span>, type:<span class="s">'document'</span>, fields:[
+  {name:<span class="s">'tenSite'</span>,type:<span class="s">'string'</span>}, {name:<span class="s">'logo'</span>,type:<span class="s">'image'</span>},
+  {name:<span class="s">'gioiThieuNgan'</span>,type:<span class="s">'text'</span>}, {name:<span class="s">'suMenh'</span>,type:<span class="s">'text'</span>},
+  {name:<span class="s">'email'</span>,type:<span class="s">'string'</span>},
+  {name:<span class="s">'social'</span>,type:<span class="s">'object'</span>,fields:[
+    {name:<span class="s">'tiktok'</span>,type:<span class="s">'url'</span>},{name:<span class="s">'facebook'</span>,type:<span class="s">'url'</span>},{name:<span class="s">'youtube'</span>,type:<span class="s">'url'</span>}]} ]}</pre>
+  </section>
+
+  <!-- 11 -->
+  <section id="three">
+    <h2><span class="n">11</span> Hero 3D — placeholder &amp; thay model</h2>
+    <div class="card-box" style="border-left:3px solid var(--gold)">
+      <h4>★ Trạng thái: PLACEHOLDER (chủ ý)</h4>
+      <p>Đàn kìm là hình trừu tượng dựng từ primitive vì <strong>chưa có .glb</strong>. Khi có, đặt tại <code class="inline">/public/models/dan-kim.glb</code> và làm theo bên dưới. <strong>Không đụng</strong> ánh sáng vàng, rotation theo scroll, sóng nước.</p>
+    </div>
+    <p>Mọi animation gắn vào <strong>nhóm <code class="inline">lute</code></strong> (THREE.Group), không vào từng primitive — nên chỉ cần thả model vào đúng nhóm đó.</p>
+<pre><span class="k">import</span> { GLTFLoader } <span class="k">from</span> <span class="s">'three/examples/jsm/loaders/GLTFLoader.js'</span>;
+
+<span class="k">const</span> lute = <span class="k">new</span> THREE.Group();   <span class="c">// GIỮ NGUYÊN</span>
+lute.scale.setScalar(0.92);
+lute.position.set(2.6, 0.4, 0);
+lute.rotation.z = -0.32;
+scene.add(lute);
+
+<span class="k">new</span> GLTFLoader().load(<span class="s">'/models/dan-kim.glb'</span>, (gltf) => {
+  lute.add(gltf.scene);          <span class="c">// ← thả model vào ĐÚNG nhóm lute</span>
+});
+<span class="c">// Xoá các primitive cũ (body, rimRing, neck, head, strings…)</span>
+<span class="c">// KHÔNG đổi: lights, HeroScene.setProgress (scroll), river PlaneGeometry</span></pre>
+    <ul>
+      <li><strong>Fallback:</strong> không WebGL → logo tĩnh (<code class="inline">.hero-fallback</code>). Giữ.</li>
+      <li><strong>prefers-reduced-motion:</strong> tắt sóng &amp; rung dây.</li>
+      <li><strong>Dispose:</strong> unmount gọi <code class="inline">renderer.dispose()</code> + huỷ geometry/material.</li>
+    </ul>
+  </section>
+
+  <!-- 12 -->
+  <section id="gsap">
+    <h2><span class="n">12</span> GSAP ScrollTrigger plan</h2>
+<pre>gsap.registerPlugin(ScrollTrigger);
+<span class="c">// Hero → scene 3D</span>
+ScrollTrigger.create({ trigger:<span class="s">'#hero'</span>, start:<span class="s">'top top'</span>, end:<span class="s">'bottom top'</span>,
+  scrub:<span class="k">true</span>, onUpdate:(s)=>HeroScene.setProgress(s.progress) });</pre>
+    <table class="tbl">
+      <thead><tr><th>Hiệu ứng</th><th>Kỹ thuật</th></tr></thead>
+      <tbody>
+        <tr><td>Xoay đàn kìm theo cuộn</td><td>ScrollTrigger scrub → setProgress</td></tr>
+        <tr><td>Reveal section</td><td>IntersectionObserver thêm <code class="inline">.in</code> (luôn kết thúc hiển thị)</td></tr>
+        <tr><td>Tab Chạm theo điệu</td><td>fade/translate khi đổi panel</td></tr>
+        <tr><td>AI verse</td><td>fade opacity khi gieo câu mới</td></tr>
+        <tr><td>Waveform podcast</td><td>CSS keyframe <code class="inline">wv</code> trên thanh</td></tr>
+        <tr><td>Halo node bản đồ</td><td>CSS keyframe <code class="inline">haloPulse</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Nguyên tắc:</strong> không khoá <code class="inline">opacity:0</code> cứng — section luôn có thể hiển thị nếu observer lỡ nhịp (tránh "biến mất" như lỗi đã gặp).</p>
+  </section>
+
+  <!-- 13 -->
+  <section id="assets">
+    <h2><span class="n">13</span> Checklist tài nguyên</h2>
+    <div class="grid2">
+      <div>
+        <h3>Cần bổ sung</h3>
+        <ul class="check">
+          <li>Audio 6 điệu + 8 vùng + 6 bài học practice</li>
+          <li>Audio/video cho <strong>SONGS</strong> (8 bài)</li>
+          <li>Ảnh chân dung 4 <strong>nghệ nhân</strong></li>
+          <li>Ảnh bìa 3 <strong>bài blog</strong>, ảnh các vùng đất</li>
+          <li>Audio 4 tập <strong>podcast</strong></li>
+          <li>Ảnh đội ngũ + ảnh sự kiện</li>
+          <li><strong>/public/models/dan-kim.glb</strong> (tuỳ chọn nâng cấp)</li>
+          <li>API thật cho AI gieo vần &amp; endpoint nhận đóng góp</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Đã có</h3>
+        <ul class="check">
+          <li class="done">Logo giấy khắc (<code class="inline">assets/logo.jpg</code>)</li>
+          <li class="done">Bảng màu, hệ bóng, typography</li>
+          <li class="done">Toàn bộ CSS 13 mục + trang con</li>
+          <li class="done">Mock data đầy đủ mọi entity</li>
+          <li class="done">4 trang con mẫu (song/artist/story/library)</li>
+          <li class="done">Bản đồ SVG 8 vùng + sông Cửu Long</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section id="deploy">
+    <h2><span class="n">14</span> Deploy lên Vercel</h2>
+    <ol class="body">
+      <li>Push repo Nuxt 3 lên GitHub.</li>
+      <li>Vercel → <em>New Project</em> → import repo. Framework preset tự nhận <strong>Nuxt</strong>.</li>
+      <li>Build command <code class="inline">nuxt build</code>, output <code class="inline">.output</code> (mặc định preset Vercel của Nitro).</li>
+      <li>Thêm <strong>Environment Variables</strong>:
+        <code class="inline">SANITY_PROJECT_ID</code>, <code class="inline">SANITY_DATASET</code>, <code class="inline">SANITY_API_VERSION</code>, <code class="inline">SANITY_TOKEN</code> (chỉ read), <code class="inline">AI_API_KEY</code> (cho /ai-gieo-van).</li>
+      <li>Đặt <code class="inline">nitro: { preset: 'vercel' }</code> trong <code class="inline">nuxt.config.ts</code> nếu cần.</li>
+      <li>File tĩnh nặng (audio, .glb) để trong <code class="inline">/public</code> hoặc CDN/Sanity asset; chú ý giới hạn dung lượng.</li>
+      <li>Bật <strong>ISR/SWR</strong> cho trang nội dung từ Sanity để cache tốt; webhook Sanity → revalidate khi xuất bản.</li>
+      <li>Custom domain + bật Analytics (tuỳ chọn).</li>
+    </ol>
+  </section>
+
+  <!-- 15 -->
+  <section id="codex">
+    <h2><span class="n">15</span> Ghi chú cho Codex tiếp tục</h2>
+    <div class="card-box">
+      <h4>Thứ tự triển khai đề xuất</h4>
+      <ol class="body" style="margin-top:6px">
+        <li>Khởi tạo Nuxt 3 + cài <code class="inline">@nuxtjs/sanity</code>, <code class="inline">@vueuse/motion</code>, gsap, three.</li>
+        <li>Bê <code class="inline">css/*</code> vào <code class="inline">assets/css</code>; set font Be Vietnam Pro; thêm <code class="inline">useNfc</code> global plugin.</li>
+        <li>Dựng 11 schema (mục 10) trong Sanity Studio; seed bằng mock data ở <code class="inline">js/data*.js</code>.</li>
+        <li>Tách component theo mục 05; mỗi section landing → một component, render từ <code class="inline">useSanityQuery</code>.</li>
+        <li>Port <code class="inline">scene.js</code> → <code class="inline">useDanKim.ts</code>; giữ API <code class="inline">setProgress</code>.</li>
+        <li>Trang con <code class="inline">[slug]</code> theo nguyên mẫu <code class="inline">pages/*.html</code> + <code class="inline">js/detail.js</code>.</li>
+        <li>Server routes: <code class="inline">contact.post</code>, <code class="inline">contribute.post</code> (tạo document <code class="inline">contribution</code> trạng thái cho-duyet), <code class="inline">ai-verse.post</code> (gọi AI thật).</li>
+        <li>Deploy Vercel (mục 14).</li>
+      </ol>
+    </div>
+    <div class="card-box" style="border-left:3px solid var(--gold)">
+      <h4>Bất biến cần giữ</h4>
+      <p>① Ngôn ngữ thị giác giấy khắc + 2 màu nền. ② Be Vietnam Pro + NFC cho tiếng Việt. ③ Nhóm <code class="inline">lute</code> &amp; API <code class="inline">HeroScene.setProgress</code>. ④ Không khoá opacity:0 cứng cho reveal. ⑤ Mọi nội dung văn hoá phải qua thẩm định nghệ nhân.</p>
+    </div>
+    <p class="doc-foot">Chạm Điệu Nam Bộ · Tài liệu bàn giao v2.0 · Full site · Soạn cho đội phát triển &amp; Codex</p>
+  </section>
+</main>
+
+</body>
+</html>

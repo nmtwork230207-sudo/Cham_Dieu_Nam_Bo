@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chạm Điệu Nam Bộ — Bảo tàng số âm nhạc dân gian Nam Bộ</title>
+<meta name="description" content="Chạm vào tiếng đàn, nghe miền sông nước ngân lên từ ký ức. Khám phá đờn ca tài tử, vọng cổ, lý, hò, cải lương và nói thơ của vùng đất Chín Rồng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#hero">
+    <img src="assets/logo.jpg" alt="Chạm Điệu Nam Bộ">
+    <span>
+      <span class="nb-title">Chạm Điệu Nam Bộ</span>
+      <span class="nb-sub">Bảo tàng số</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" data-sec="hero" class="active">Trang chủ</a></li>
+    <li><a href="#sau-dieu" data-sec="sau-dieu">6 Điệu</a></li>
+    <li><a href="#ban-do" data-sec="ban-do">Bản đồ</a></li>
+    <li><a href="#thu-vien" data-sec="thu-vien">Thư viện</a></li>
+    <li><a href="#cham-theo-dieu" data-sec="cham-theo-dieu">Chạm theo điệu</a></li>
+    <li><a href="#nghe-nhan" data-sec="nghe-nhan">Nghệ nhân</a></li>
+    <li><a href="#ai-gieo-van" data-sec="ai-gieo-van">Gieo vần</a></li>
+    <li><a href="#cau-chuyen" data-sec="cau-chuyen">Câu chuyện</a></li>
+    <li><a href="#podcast" data-sec="podcast">Podcast</a></li>
+    <li><a href="#su-kien" data-sec="su-kien">Sự kiện</a></li>
+    <li><a href="#lien-he" data-sec="lien-he">Liên hệ</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Mở menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero" data-screen-label="Hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-fallback" id="hero-fallback">
+    <img src="assets/logo.jpg" alt="Chạm Điệu Nam Bộ">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <img class="hero-seal" src="assets/logo.jpg" alt="">
+      <span class="eyebrow">Di sản âm nhạc miền sông nước</span>
+      <h1 style="margin-top:18px">Chạm Điệu<br><span class="accent">Nam Bộ</span></h1>
+      <p class="tagline">Chạm vào tiếng đàn, nghe miền sông nước ngân lên từ ký ức.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#sau-dieu">Khám phá 6 điệu
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#ban-do">Chạm vào đất Chín Rồng</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Cuộn để khám phá</span>
+    <span class="dot"></span>
+  </div>
+</header>
+
+<!-- ============ GIỚI THIỆU NGẮN ============ -->
+<section class="section" id="gioi-thieu-ngan" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:820px;margin:0 auto;text-align:center">
+      <span class="eyebrow" style="display:block;margin-bottom:18px">Về dự án</span>
+      <p style="font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.6;color:var(--ink);text-wrap:pretty">
+        “Chạm Điệu Nam Bộ” là một bảo tàng số đưa âm nhạc dân gian miền sông nước đến gần người trẻ — nơi mỗi cú chạm mở ra một điệu, một vùng đất, một câu chuyện đang chờ được lắng nghe và gìn giữ.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ĐIỆU ============ -->
+<section class="section" id="sau-dieu" data-screen-label="6 Điệu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chạm vào 6 điệu</span>
+      <h2>Sáu lối <b>ngân nga</b> của một vùng đất</h2>
+      <p class="lead">Mỗi điệu là một nhịp thở của Nam Bộ — từ thú chơi tài tử tao nhã đến câu vọng cổ thấm đẫm nghĩa tình. Chạm vào từng điệu để bắt đầu lắng nghe.</p>
+    </div>
+    <div class="dieu-grid" id="dieu-grid"></div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section class="section map-section" id="ban-do" data-screen-label="Bản đồ">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chạm vào đất Chín Rồng</span>
+      <h2>Lần theo <b>tiếng đàn</b> trên dòng Cửu Long</h2>
+      <p class="lead">Mỗi vùng đất giữ một câu chuyện, một điệu, một ngón đàn riêng. Chạm vào từng dấu son để nghe miền đất ấy kể chuyện.</p>
+    </div>
+    <div class="map-stage">
+      <div class="map-panel">
+        <div class="map-frame"></div>
+        <svg class="map-svg" id="map-svg" role="img" aria-label="Bản đồ văn hoá âm nhạc Nam Bộ"></svg>
+      </div>
+      <aside class="map-info" id="map-info"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THƯ VIỆN BÀI HÁT ============ -->
+<section class="section alt" id="thu-vien" data-screen-label="Thư viện">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Thư viện bài hát</span>
+      <h2>Giữa <b>dòng chảy</b> quá khứ và hơi thở hôm nay</h2>
+      <p class="lead">Một kho tàng đang lớn dần — từ những bài bản tổ trăm năm đến cách người trẻ làm mới di sản. Chạm để nghe, để xem, để mang theo.</p>
+    </div>
+    <div class="lib-split reveal">
+      <div class="lib-col">
+        <div class="lib-col-head"><svg class="ico" viewBox="0 0 24 24" id="lib-ico-past"></svg><h3>Dòng chảy quá khứ</h3><span class="sub">bài bản tổ &amp; dân ca</span></div>
+        <div id="lib-past"></div>
+      </div>
+      <div class="lib-col">
+        <div class="lib-col-head"><svg class="ico" viewBox="0 0 24 24" id="lib-ico-present"></svg><h3>Hơi thở hiện đại</h3><span class="sub">di sản trong hình hài mới</span></div>
+        <div id="lib-present"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a class="btn btn-ghost" href="pages/library.html">Xem toàn bộ thư viện</a></div>
+  </div>
+</section>
+
+<!-- ============ CHẠM THEO ĐIỆU ============ -->
+<section class="section" id="cham-theo-dieu" data-screen-label="Chạm theo điệu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chạm theo điệu</span>
+      <h2>Học hát, học đàn — <b>chạm tay vào</b> di sản</h2>
+      <p class="lead">Những module học tập nhẹ nhàng cho người mới: luyện hơi, vỡ câu vọng cổ, cầm thử cây đàn kìm. Mỗi bước đi đều có người dẫn.</p>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-hat" role="tab">Học hát</button>
+        <button class="tab-btn" data-tab="tab-nhaccu" role="tab">Học nhạc cụ</button>
+      </div>
+      <div class="tab-panel active" id="tab-hat"><div class="card-grid cg-3" id="tab-hat-grid"></div></div>
+      <div class="tab-panel" id="tab-nhaccu"><div class="card-grid cg-3" id="tab-nhaccu-grid"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NGHỆ NHÂN ============ -->
+<section class="section alt" id="nghe-nhan" data-screen-label="Nghệ nhân">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Người chạm vào ký ức</span>
+      <h2>Những bàn tay <b>giữ lửa</b> cho điệu xưa</h2>
+      <p class="lead">Chân dung các nghệ nhân — người sáng tạo, người gìn giữ, người truyền dạy. Chạm vào mỗi gương mặt để đọc cả một cuộc đời.</p>
+    </div>
+    <div class="card-grid cg-4 reveal" id="artist-grid"></div>
+  </div>
+</section>
+
+<!-- ============ AI GIEO VẦN ============ -->
+<section class="section" id="ai-gieo-van" data-screen-label="AI gieo vần">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chạm để gieo vần</span>
+      <h2>Để câu lý <b>tự ngân</b> theo lòng bạn</h2>
+      <p class="lead">Gợi ý một chủ đề, chọn một sắc thái — và để trợ lý gieo cho bạn một câu lý đậm chất Nam Bộ. Một cách chơi mới với di sản.</p>
+    </div>
+    <div class="ai-stage reveal">
+      <div class="ai-panel">
+        <label for="ai-topic">Chủ đề của bạn</label>
+        <input class="ai-input" id="ai-topic" type="text" placeholder="vd: con sông quê, mùa nước nổi, tình mẹ…">
+        <label>Chọn sắc thái</label>
+        <div class="mood-chips" id="ai-moods"></div>
+        <button class="btn btn-primary" id="ai-gen">Gieo một câu lý
+          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="ai-note">Bản demo dùng dữ liệu mẫu. Sau này sẽ kết nối API AI thật để sinh câu lý theo thời gian thực.</p>
+      </div>
+      <div class="ai-result">
+        <div class="ar-head">✶ Câu lý vừa gieo</div>
+        <div class="ar-verse" id="ai-verse" style="transition:opacity .25s ease"></div>
+        <div class="ar-foot"><span id="ai-mood-label"></span><span>Chạm Điệu · AI demo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÂU CHUYỆN / BLOG ============ -->
+<section class="section alt" id="cau-chuyen" data-screen-label="Câu chuyện">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Câu chuyện</span>
+      <h2>Những lá thư <b>gửi miền ký ức</b></h2>
+      <p class="lead">Nơi mỗi người viết lại cảm nhận của mình về một câu hát, một tiếng đàn, một miền quê — như những lá thư gửi về nơi mình thuộc về.</p>
+    </div>
+    <div class="card-grid cg-3 reveal" id="blog-grid"></div>
+  </div>
+</section>
+
+<!-- ============ PODCAST ============ -->
+<section class="section pod-section" id="podcast" data-screen-label="Podcast">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Podcast</span>
+      <h2>Ngồi lại, <b>nghe</b> di sản kể chuyện</h2>
+      <p class="lead">Những cuộc trò chuyện về nguồn cội, về nghề, về tương lai của âm nhạc dân gian Nam Bộ — để nghe trên đường, trước giờ ngủ, hay những chiều rảnh rỗi.</p>
+    </div>
+    <div class="pod-list reveal" id="pod-list"></div>
+  </div>
+</section>
+
+<!-- ============ SỰ KIỆN ============ -->
+<section class="section" id="su-kien" data-screen-label="Sự kiện">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sự kiện</span>
+      <h2>Gặp nhau ở những <b>chiếu đờn</b> ngoài đời</h2>
+      <p class="lead">Workshop, đêm biểu diễn, triển lãm — những dịp để chạm vào di sản bằng cả năm giác quan, không chỉ qua màn hình.</p>
+    </div>
+    <div class="reveal" id="event-list" style="display:flex;flex-direction:column;gap:16px"></div>
+  </div>
+</section>
+
+<!-- ============ GIỚI THIỆU ============ -->
+<section class="section alt" id="gioi-thieu" data-screen-label="Giới thiệu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Giới thiệu</span>
+      <h2>Vì sao chúng tôi làm <b>Chạm Điệu Nam Bộ</b></h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <h3>Để di sản không nằm yên trong viện bảo tàng</h3>
+        <p>Âm nhạc dân gian Nam Bộ — đờn ca tài tử, vọng cổ, lý, hò — là hồn cốt của cả một vùng đất. Nhưng với người trẻ hôm nay, những điệu ấy đang dần xa lạ.</p>
+        <p>Chúng tôi tạo ra website này như một cây cầu: dùng công nghệ, hình ảnh và trải nghiệm tương tác hiện đại để mời người trẻ chạm vào di sản theo cách của chính mình.</p>
+        <p class="mission">Sứ mệnh của chúng tôi: gìn giữ, làm mới và lan toả âm nhạc dân gian Nam Bộ đến thế hệ mai sau.</p>
+      </div>
+      <div class="about-media ph-media"><span class="ph-tag">[ ảnh · nhóm dự án &amp; nghệ nhân ]</span></div>
+    </div>
+    <div class="card-grid cg-3 reveal" id="team-grid"></div>
+  </div>
+</section>
+
+<!-- ============ ĐÓNG GÓP TƯ LIỆU ============ -->
+<section class="section contrib-section" id="dong-gop-tu-lieu" data-screen-label="Đóng góp tư liệu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Đóng góp tư liệu</span>
+      <h2>Mỗi mảnh ký ức bạn gửi <b>là một viên gạch</b></h2>
+      <p class="lead">Một tấm ảnh cũ, một đoạn ghi âm của bà, một câu chuyện bên bến sông — tất cả đều quý. Cùng nhau xây nên kho tàng chung của cộng đồng.</p>
+    </div>
+    <div class="contrib-board reveal">
+      <div class="contrib-banner">
+        <div class="cb-in">
+          <img class="cb-seal" src="assets/logo.jpg" alt="">
+          <div>
+            <h3>Lớp tư liệu cộng đồng</h3>
+            <p>Đóng góp của bạn sẽ được đội ngũ &amp; nghệ nhân thẩm định trước khi xuất bản.</p>
+          </div>
+          <div class="cb-cta"><a class="btn btn-primary" href="#" onclick="return false">Bắt đầu đóng góp</a></div>
+        </div>
+      </div>
+      <div class="contrib-body">
+        <div class="contrib-types" id="contrib-types"></div>
+        <div class="contrib-drop">
+          <svg class="cd-ico" id="contrib-drop-ico" viewBox="0 0 24 24"></svg>
+          <h4>Kéo thả tệp vào đây, hoặc bấm để chọn</h4>
+          <p>Hỗ trợ ảnh, audio, video, tài liệu · tối đa 200MB mỗi tệp</p>
+          <a class="btn btn-ghost" href="#" onclick="return false">Chọn tệp từ máy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIÊN HỆ ============ -->
+<section class="section alt2" id="lien-he" data-screen-label="Liên hệ">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Liên hệ</span>
+      <h2>Cùng <b>chạm</b> và đồng hành</h2>
+      <p class="lead">Bạn muốn góp sức, hợp tác, hay chỉ đơn giản là gửi một lời? Chúng tôi luôn lắng nghe.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-channels">
+        <a class="channel" href="mailto:chamdieunambo@gmail.com">
+          <span class="c-ico" data-cico="mail"></span>
+          <span><span class="c-t">Gmail nhóm</span><br><span class="c-v">chamdieunambo@gmail.com</span></span>
+        </a>
+        <a class="channel" href="#" onclick="return false">
+          <span class="c-ico" data-cico="tiktok"></span>
+          <span><span class="c-t">TikTok</span><br><span class="c-v">@chamdieunambo</span></span>
+        </a>
+        <a class="channel" href="#" onclick="return false">
+          <span class="c-ico" data-cico="fb"></span>
+          <span><span class="c-t">Facebook</span><br><span class="c-v">Chạm Điệu Nam Bộ</span></span>
+        </a>
+        <a class="channel" href="#" onclick="return false">
+          <span class="c-ico" data-cico="yt"></span>
+          <span><span class="c-t">YouTube</span><br><span class="c-v">Chạm Điệu Nam Bộ</span></span>
+        </a>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="field"><label for="cf-name">Họ và tên</label><input id="cf-name" type="text" placeholder="Tên của bạn" required></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" placeholder="email@cua-ban.com" required></div>
+        <div class="field"><label for="cf-msg">Lời nhắn</label><textarea id="cf-msg" placeholder="Bạn muốn nói điều gì với chúng tôi?"></textarea></div>
+        <button class="btn btn-primary" id="cf-submit" type="submit" style="width:100%;justify-content:center">Gửi lời nhắn</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section class="section foot-cta" data-screen-label="CTA">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold-glow)">Cùng gìn giữ</span>
+    <h2 style="margin-top:16px">Mỗi cú chạm hôm nay<br>giữ một điệu xưa cho <b>mai sau</b></h2>
+    <p>Khám phá, học hát, đóng góp tư liệu — hành trình giữ gìn di sản bắt đầu từ chính bạn.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#sau-dieu">Bắt đầu khám phá</a>
+      <a class="btn btn-ghost" href="#dong-gop-tu-lieu">Đóng góp tư liệu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SITEMAP FOOTER ============ -->
+<footer class="sitemap">
+  <div class="sitemap-grid">
+    <div>
+      <h5>Khám phá</h5>
+      <ul>
+        <li><a href="#hero">Trang chủ <code>/</code></a></li>
+        <li><a href="#sau-dieu">6 Điệu <code>/6-dieu</code></a></li>
+        <li><a href="#ban-do">Bản đồ Nam Bộ <code>/ban-do-nam-bo</code></a></li>
+        <li><a href="#thu-vien">Thư viện <code>/thu-vien</code></a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Học &amp; nghe</h5>
+      <ul>
+        <li><a href="#cham-theo-dieu">Chạm theo điệu <code>/cham-theo-dieu</code></a></li>
+        <li><a href="#podcast">Podcast <code>/podcast</code></a></li>
+        <li><a href="#ai-gieo-van">AI gieo vần <code>/ai-gieo-van</code></a></li>
+        <li><a href="#nghe-nhan">Nghệ nhân <code>/nghe-nhan</code></a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Cộng đồng</h5>
+      <ul>
+        <li><a href="#cau-chuyen">Câu chuyện <code>/cau-chuyen</code></a></li>
+        <li><a href="#su-kien">Sự kiện <code>/su-kien</code></a></li>
+        <li><a href="#dong-gop-tu-lieu">Đóng góp tư liệu <code>/dong-gop-tu-lieu</code></a></li>
+        <li><a href="#gioi-thieu">Giới thiệu <code>/gioi-thieu</code></a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Kết nối</h5>
+      <ul>
+        <li><a href="#lien-he">Liên hệ <code>/lien-he</code></a></li>
+        <li><a href="mailto:chamdieunambo@gmail.com">Gmail nhóm</a></li>
+        <li><a href="#" onclick="return false">TikTok · Facebook · YouTube</a></li>
+        <li><a href="Handoff — Developer Doc.html">Tài liệu kỹ thuật ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon" style="background:transparent;border-top:1px solid rgba(243,233,214,.12);margin-top:40px">
+    <span>© 2026 Chạm Điệu Nam Bộ · Dự án văn hoá &amp; giáo dục phi lợi nhuận</span>
+    <span class="socials">
+      <a href="Handoff — Developer Doc.html">Tài liệu kỹ thuật</a><a href="#" onclick="return false">TikTok</a><a href="#" onclick="return false">Facebook</a><a href="#" onclick="return false">YouTube</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/data-ext.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sections.js"></script>
+
+</body>
+</html>
